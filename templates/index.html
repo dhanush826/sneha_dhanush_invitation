@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee5">
+  <title>{{ invite.partner_one }} & {{ invite.partner_two }} | Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+  <section class="opening" id="opening">
+    <div class="opening-top">A SPECIAL INVITATION</div>
+    <div class="envelope-stage" id="openTrigger" role="button" tabindex="0" aria-label="Open invitation">
+      <div class="envelope">
+        <div class="envelope-paper">
+          <div class="corner corner-tl">❧</div><div class="corner corner-tr">❧</div>
+          <div class="corner corner-bl">❧</div><div class="corner corner-br">❧</div>
+          <div class="paper-center">
+            <span class="tiny-label">YOU ARE CORDIALLY INVITED</span>
+            <span class="paper-script">{{ invite.partner_one }} <i>&</i> {{ invite.partner_two }}</span>
+            <span class="paper-sub">{{ invite.date_display }}</span>
+          </div>
+          <div class="flap flap-top"></div>
+          <div class="flap flap-right"></div>
+          <div class="flap flap-bottom"></div>
+          <div class="flap flap-left"></div>
+          <button class="wax-seal" type="button" aria-label="Break the seal and open invitation">
+            <span>{{ invite.partner_one[0] }}<small>&</small>{{ invite.partner_two[0] }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="light-burst"></div>
+    </div>
+    <div class="tap-instruction"><span class="tap-dot"></span> TOUCH THE SEAL TO OPEN</div>
+    <div class="opening-foot">A moment to cherish · A memory forever</div>
+  </section>
+
+  <main class="invitation-content" id="invitationContent" aria-hidden="true">
+    <section class="cover-card">
+      <div class="cover-art">
+        <div class="cover-sky"></div>
+        <div class="sun"></div>
+        <div class="distant-hills"></div>
+        <div class="cover-flower flower-left">❀</div><div class="cover-flower flower-right">❀</div>
+        <div class="cover-frame">
+          <div class="cover-kicker">TOGETHER WITH OUR FAMILIES</div>
+          <div class="cover-title">{{ invite.partner_one }} <span>&</span> {{ invite.partner_two }}</div>
+          <div class="cover-rule"><i>✦</i></div>
+          <div class="cover-event">{{ invite.event_type }}</div>
+          <div class="cover-date">{{ invite.date_display }}</div>
+          <div class="cover-bottom">JOYFULLY INVITE YOU TO CELEBRATE</div>
+        </div>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="story section-pad">
+      <div class="eyebrow">TWO HEARTS · ONE BEAUTIFUL BEGINNING</div>
+      <h2>A new chapter<br><em>begins here</em></h2>
+      <div class="ornament-line"><span>❧</span></div>
+      <p>{{ invite.message }}</p>
+      <p class="soft-note">Your presence will make our celebration even more special.</p>
+    </section>
+
+    <section class="event-panel section-pad">
+      <div class="eyebrow">SAVE THE DATE</div>
+      <h2>The Celebration</h2>
+      <div class="date-card">
+        <span class="date-day">{{ invite.date_display.split(' ')[0] }}</span>
+        <span class="date-month">{{ invite.date_display.split(' ')[1] }}</span>
+        <span class="date-year">{{ invite.date_display.split(' ')[2] }}</span>
+      </div>
+      <div class="event-meta">
+        <div><span class="meta-icon">◷</span><b>TIME</b><span>{{ invite.time }}</span></div>
+        <div><span class="meta-icon">⌖</span><b>VENUE</b><span>{{ invite.venue }}</span></div>
+      </div>
+    </section>
+
+    <section class="venue-section section-pad">
+      <div class="eyebrow">LET'S CELEBRATE TOGETHER</div>
+      <h2>Find the venue</h2>
+      <div class="venue-art">
+        <div class="venue-sun"></div><div class="venue-building">⌂</div>
+        <div class="venue-caption">{{ invite.venue }}</div>
+      </div>
+      <p>{{ invite.address }}</p>
+      <a class="outline-button" href="{{ invite.map_url }}" target="_blank" rel="noopener">OPEN MAP <span>↗</span></a>
+    </section>
+
+    <section class="blessing section-pad">
+      <div class="blessing-flower">✿</div>
+      <div class="eyebrow">WITH LOVE & BLESSINGS</div>
+      <h2>We await your presence</h2>
+      <p>Come be a part of our happiness and bless us as we take this beautiful step together.</p>
+      <div class="signature">{{ invite.partner_one }} & {{ invite.partner_two }}</div>
+      <div class="blessing-date">{{ invite.date_display }}</div>
+    </section>
+    <footer>MADE WITH LOVE · A DAY TO REMEMBER</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
